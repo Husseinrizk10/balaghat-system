@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-heading: 'Readex Pro', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', sans-serif;
+  --color-teal: oklch(0.48 0.1 175);
+  --color-teal-light: oklch(0.55 0.1 175);
+  --color-teal-dark: oklch(0.38 0.1 175);
+  --color-gold: oklch(0.62 0.12 80);
+  --color-gold-light: oklch(0.72 0.1 80);
+  --color-gold-dark: oklch(0.52 0.12 80);
+}
+
+:root {
+  --primary: oklch(0.48 0.1 175);
+  --primary-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.48 0.1 175);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --chart-1: oklch(0.48 0.1 175);
+  --chart-2: oklch(0.62 0.12 80);
+  --chart-3: oklch(0.55 0.1 175);
+  --chart-4: oklch(0.72 0.1 80);
+  --chart-5: oklch(0.38 0.1 175);
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.003 80);
+  --foreground: oklch(0.2 0.02 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 60);
+  --secondary: oklch(0.96 0.005 80);
+  --secondary-foreground: oklch(0.35 0.02 60);
+  --muted: oklch(0.955 0.005 80);
+  --muted-foreground: oklch(0.5 0.02 60);
+  --accent: oklch(0.955 0.005 80);
+  --accent-foreground: oklch(0.2 0.02 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.01 80);
+  --input: oklch(0.9 0.01 80);
+  --ring: oklch(0.48 0.1 175);
+  --sidebar: oklch(0.985 0.003 80);
+  --sidebar-foreground: oklch(0.2 0.02 60);
+  --sidebar-accent: oklch(0.955 0.005 80);
+  --sidebar-accent-foreground: oklch(0.2 0.02 60);
+  --sidebar-border: oklch(0.9 0.01 80);
+  --sidebar-ring: oklch(0.48 0.1 175);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Readex Pro', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  .gold-border {
+    border: 1px solid #a78a33;
+  }
+
+  .gold-border-subtle {
+    border: 1px solid rgba(167, 138, 51, 0.2);
+  }
+
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(to left, transparent, #a78a33, transparent);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f5f3ee;
+}
+::-webkit-scrollbar-thumb {
+  background: #397664;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2d5e50;
+}
+
+/* Print styles - A4 optimized */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm 12mm 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html, body {
+    background: white !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-header {
+    display: block !important;
+  }
+
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8px;
+    color: #888;
+    border-top: 1px solid #e0dcd4;
+    padding-top: 4px;
+  }
+
+  /* Container adjustments */
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Stats cards in print - 2 rows */
+  .print-stats {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-stats > div {
+    break-inside: avoid !important;
+    border: 1px solid #e0dcd4 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .print-stats [class*="CardContent"] {
+    padding: 6px !important;
+  }
+
+  .print-stats p[class*="text-2xl"],
+  .print-stats p[class*="text-xl"] {
+    font-size: 14px !important;
+  }
+
+  .print-stats p[class*="text-xs"] {
+    font-size: 8px !important;
+  }
+
+  .print-stats svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  /* Chart cards in print */
+  .print-chart {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 8px !important;
+    box-shadow: none !important;
+    border: 1px solid #e0dcd4 !important;
+    border-radius: 6px !important;
+  }
+
+  .print-chart [class*="CardHeader"] {
+    padding: 6px 10px !important;
+  }
+
+  .print-chart [class*="CardTitle"] {
+    font-size: 11px !important;
+  }
+
+  .print-chart [class*="CardContent"] {
+    padding: 4px 8px !important;
+  }
+
+  .print-chart .recharts-responsive-container {
+    height: 180px !important;
+    max-height: 180px !important;
+  }
+
+  /* Grid layouts in print - force 2 columns */
+  .grid {
+    gap: 6px !important;
+  }
+
+  .grid.grid-cols-1.lg\:grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  .grid.grid-cols-2.lg\:grid-cols-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 4px !important;
+  }
+
+  /* Tables in print */
+  table {
+    font-size: 9px !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  table th {
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+    background-color: #f8f7f4 !important;
+    border: 1px solid #e0dcd4 !important;
+    font-weight: 600 !important;
+  }
+
+  table td {
+    padding: 3px 6px !important;
+    font-size: 9px !important;
+    border: 1px solid #e0dcd4 !important;
+  }
+
+  /* Card shadows removal */
+  [class*="shadow"] {
+    box-shadow: none !important;
+  }
+
+  /* Gold line in print */
+  .gold-line {
+    height: 1px !important;
+    background: #a78a33 !important;
+    margin: 2px 10px !important;
+  }
+
+  /* Ensure charts render properly */
+  svg {
+    max-width: 100% !important;
+  }
+
+  .recharts-text {
+    font-size: 8px !important;
+  }
+
+  .recharts-legend-item-text {
+    font-size: 8px !important;
+  }
+
+  /* Progress bars in print */
+  .h-2 {
+    height: 5px !important;
+  }
+
+  /* Ensure page breaks work */
+  .mb-6 {
+    margin-bottom: 8px !important;
+  }
+
+  /* Hide motion animations */
+  [class*="motion"] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
